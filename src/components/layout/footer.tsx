@@ -60,20 +60,20 @@ const footerLinks: FooterSection[] = [
 export default function Footer() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
-  const [windowWidth, setWindowWidth] = useState(0)
+  const [logoHeight, setLogoHeight] = useState('311%');
 
   useEffect(() => {
     setMounted(true);
-    setWindowWidth(window.innerWidth)
-    const handleResize = () => setWindowWidth(window.innerWidth)
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
+    const updateSize = () => {
+      setLogoHeight(window.innerWidth < 1024 ? '250%' : '311%');
+    };
+    window.addEventListener('resize', updateSize);
+    updateSize();
+    return () => window.removeEventListener('resize', updateSize);
   }, []);
 
   // Hide footer on auth pages
   if (pathname?.includes('/login') || pathname?.includes('/signup')) return null;
-
-  const currentLogoHeight = mounted && windowWidth < 1024 ? '250%' : '311%';
 
   return (
     <footer className="relative w-full max-w-screen-2xl mx-auto flex flex-col items-center justify-center rounded-t-[2.5rem] md:rounded-t-[3.5rem] border-t border-white/5 bg-slate-900 px-6 py-8 md:py-10 overflow-hidden">
@@ -94,7 +94,7 @@ export default function Footer() {
                 src={LOGO_URL} 
                 alt="AquaSafe Water Technologies" 
                 className="w-auto object-contain"
-                style={{ height: currentLogoHeight }}
+                style={{ height: logoHeight }}
               />
             </div>
           </Link>
@@ -173,7 +173,25 @@ type ViewAnimationProps = {
 };
 
 function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
+  const [mounted, setMounted] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // During SSR and initial hydration, render a static div with the initial styles
+  // to avoid hydration mismatches with motion components and hooks.
+  if (!mounted) {
+    return (
+      <div 
+        className={className}
+        style={{ filter: 'blur(10px)', opacity: 0, transform: 'translateY(10px)' }}
+      >
+        {children}
+      </div>
+    );
+  }
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
