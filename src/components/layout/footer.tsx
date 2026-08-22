@@ -14,7 +14,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const LOGO_URL = "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Jun%205%2C%202026%2C%2001_00_17%20PM.png";
+const LOGO_URL = "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_32_19%20PM.png";
 
 interface FooterLink {
   title: string;
