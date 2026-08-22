@@ -59,12 +59,12 @@ const footerLinks: FooterSection[] = [
 export default function Footer() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
-  const [logoHeight, setLogoHeight] = useState('311%');
+  const [logoHeight, setLogoHeight] = useState('160%');
 
   useEffect(() => {
     setMounted(true);
     const updateSize = () => {
-      setLogoHeight(window.innerWidth < 1024 ? '250%' : '311%');
+      setLogoHeight(window.innerWidth < 1024 ? '120%' : '160%');
     };
     window.addEventListener('resize', updateSize);
     updateSize();

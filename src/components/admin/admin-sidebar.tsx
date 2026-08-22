@@ -71,7 +71,7 @@ export function AdminSidebar() {
               src={LOGO_URL} 
               alt="AquaSafe Hub" 
               className="w-auto object-contain"
-              style={{ height: '311%' }}
+              style={{ height: '160%' }}
             />
           </div>
         </Link>
