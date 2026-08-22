@@ -119,7 +119,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* DESKTOP HERO - Expanded to match screenshot layout */}
+          {/* DESKTOP HERO */}
           <div className="hidden md:flex relative -mt-24 lg:-mt-36 min-h-[650px] lg:min-h-[850px] items-center bg-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
@@ -208,11 +208,6 @@ export default function Home() {
                     </span>
                   </div>
                 ))}
-              </div>
-              <div className="mt-12 text-center">
-                <Button asChild variant="ghost" className="text-primary font-black uppercase tracking-widest text-xs">
-                  <Link href="/brands">View All Technical Partners <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
               </div>
             </div>
           </section>

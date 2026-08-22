@@ -205,21 +205,6 @@ export default function AboutUsSection() {
                   alt="Industrial Water Treatment Plant"
                   className="w-full aspect-[4/5] object-cover"
                 />
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end justify-center p-6"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.9 }}
-                >
-                  <MotionLink
-                    href="/gallery"
-                    className="bg-white text-primary px-6 py-3 rounded-xl flex items-center gap-2 text-sm font-black uppercase tracking-widest shadow-xl border-none"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    Our Portfolio <ArrowRight className="w-4 h-4" />
-                  </MotionLink>
-                </motion.div>
               </motion.div>
               
               {/* Outer decorative border */}

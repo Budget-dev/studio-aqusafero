@@ -93,8 +93,6 @@ export default function Navbar() {
       ],
     },
     { name: "Academy", href: "/trainings", icon: GraduationCap },
-    { name: "Our Brands", href: "/brands", icon: Award },
-    { name: "Gallery", href: "/gallery", icon: ImageIcon },
     { name: "Contact Us", href: "/contact", icon: Contact2 },
   ]
 

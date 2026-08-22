@@ -50,7 +50,6 @@ const footerLinks: FooterSection[] = [
     label: 'Support',
     links: [
       { title: 'Contact Us', href: '/contact' },
-      { title: 'Media Hub', href: '/gallery' },
       { title: 'Resources', href: '/resources' },
       { title: 'FAQ Hub', href: '/faqs' },
     ],
