@@ -143,7 +143,7 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 lg:sticky lg:top-0 z-[100] w-full border-b bg-white/95 backdrop-blur-md">
-        {/* Top Contact Bar - Expanded to screen-2xl */}
+        {/* Top Contact Bar */}
         <div className="hidden lg:block border-b border-slate-100 bg-slate-50/50">
           <div className="container mx-auto px-4 max-w-screen-2xl h-12 flex items-center justify-between text-[9px] font-black text-slate-900 uppercase tracking-wider">
             <div className="flex items-center gap-2">
@@ -192,15 +192,15 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Navigation - Sleek & Wide */}
-          <nav className="hidden xl:flex items-center gap-1">
+          {/* Desktop Navigation - Sleek & Spaced */}
+          <nav className="hidden xl:flex items-center gap-2">
             <NavigationMenu>
-              <NavigationMenuList className="gap-0">
+              <NavigationMenuList className="gap-6">
                 {navigation.map((item) => (
                   <NavigationMenuItem key={item.name}>
                     {item.children ? (
                       <>
-                        <NavigationMenuTrigger className="px-2.5 font-black text-[10px] uppercase tracking-[0.05em] h-10 hover:text-primary">
+                        <NavigationMenuTrigger className="px-2.5 font-black text-[10px] uppercase tracking-[0.1em] h-10 hover:text-primary transition-all">
                           {item.name}
                         </NavigationMenuTrigger>
                         <NavigationMenuContent>
@@ -231,7 +231,7 @@ export default function Navbar() {
                           href={item.href}
                           className={cn(
                             navigationMenuTriggerStyle(), 
-                            "px-2.5 font-black text-[10px] uppercase tracking-[0.05em] h-10 bg-transparent hover:text-primary"
+                            "px-2.5 font-black text-[10px] uppercase tracking-[0.1em] h-10 bg-transparent hover:text-primary transition-all"
                           )}
                         >
                           {item.name}
@@ -243,11 +243,11 @@ export default function Navbar() {
               </NavigationMenuList>
             </NavigationMenu>
             
-            <div className="flex items-center gap-3 ml-2 pl-4 border-l border-slate-100">
+            <div className="flex items-center gap-10 ml-4 pl-8 border-l border-slate-100">
               <Link href="/cart" className="p-2 rounded-full hover:bg-slate-50 text-slate-600 transition-all relative" title="Shopping Cart">
-                <ShoppingCart className="h-5 w-5" />
+                <ShoppingCart className="h-6 w-6" />
                 {mounted && cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 h-4 w-4 bg-primary text-[8px] font-black text-white flex items-center justify-center rounded-full border-2 border-white animate-in zoom-in">
+                  <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-[10px] font-black text-white flex items-center justify-center rounded-full border-2 border-white animate-in zoom-in">
                     {cartCount}
                   </span>
                 )}
@@ -255,16 +255,22 @@ export default function Navbar() {
 
               {mounted ? (
                 user ? (
-                  <div className="flex items-center gap-3 ml-1">
-                    <div className="w-9 h-9 rounded-full bg-slate-900 flex items-center justify-center text-white font-black text-xs">
-                      {user.email?.[0].toUpperCase()}
+                  <div className="flex items-center gap-6 ml-2">
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-full bg-slate-900 flex items-center justify-center text-white font-black text-sm shadow-xl">
+                        {user.email?.[0].toUpperCase()}
+                      </div>
+                      <span className="hidden xxl:inline text-[10px] font-black uppercase tracking-widest text-slate-400">Active Account</span>
                     </div>
-                    <button onClick={handleLogout} className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:text-red-600">
+                    <button 
+                      onClick={handleLogout} 
+                      className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:text-red-600 transition-colors border-l border-slate-100 pl-6"
+                    >
                       Logout
                     </button>
                   </div>
                 ) : (
-                  <Button asChild className="bg-primary hover:bg-primary/90 px-5 rounded-xl h-10 shadow-xl shadow-primary/20 text-[10px] font-black uppercase tracking-widest border-none">
+                  <Button asChild className="bg-primary hover:bg-primary/90 px-8 rounded-xl h-12 shadow-xl shadow-primary/20 text-[10px] font-black uppercase tracking-widest border-none transition-all">
                     <Link href="/user/login">Sign In</Link>
                   </Button>
                 )
