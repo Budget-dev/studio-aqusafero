@@ -76,21 +76,23 @@ export default function Footer() {
       />
 
       <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-8 items-start">
-        <AnimatedContainer className="xl:col-span-2 space-y-4">
-          <Link href="/" className="flex items-center group">
-            <div className="h-16 md:h-20 flex items-center shrink-0">
-              <img 
-                src={LOGO_URL} 
-                alt="AquaSafe Water Technologies" 
-                className="w-auto object-contain logo-scaling"
-              />
+        <AnimatedContainer className="xl:col-span-2 space-y-6">
+          <Link href="/" className="inline-block group">
+            <div className="bg-white p-4 rounded-2xl inline-flex items-center justify-center shrink-0 border-l-4 border-primary shadow-lg shadow-white/5 transition-transform group-hover:scale-[1.02] duration-300">
+              <div className="h-10 md:h-12 flex items-center shrink-0">
+                <img 
+                  src={LOGO_URL} 
+                  alt="AquaSafe Water Technologies" 
+                  className="w-auto object-contain logo-scaling"
+                />
+              </div>
             </div>
           </Link>
-          <div className="space-y-3">
+          <div className="space-y-4">
             <p className="text-slate-400 text-[10px] font-bold leading-relaxed max-w-sm uppercase tracking-widest opacity-80">
               Engineering Purity Since 2006. ISO 9001:2015 certified manufacturer of high-performance water treatment assets.
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2.5">
               <div className="flex items-center gap-3 text-slate-300 text-[9px] font-black uppercase tracking-widest">
                 <MapPin className="h-3 w-3 text-primary shrink-0" /> 
                 <span className="truncate">Visakhapatnam, AP, India</span>
