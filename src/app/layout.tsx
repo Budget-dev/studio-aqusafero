@@ -72,9 +72,9 @@ export default function RootLayout({
         <link rel="canonical" href="https://aquasafero.com" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col bg-background text-foreground">
+        <SchemaOrg />
         <FirebaseClientProvider>
           <CartProvider>
-            <SchemaOrg />
             <Navbar />
             <main className="flex-grow">
               {children}

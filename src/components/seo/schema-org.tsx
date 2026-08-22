@@ -1,16 +1,17 @@
-'use client';
-
 /**
  * @fileOverview Enterprise Structured Data Component
  * Provides LocalBusiness, Organization, and Service schema for Google rich snippets.
+ * This is a Server Component to prevent hydration mismatches with script tags.
  */
 
 export function SchemaOrg() {
+  const logoUrl = "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png";
+  
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "WaterTreatmentCompany",
     "name": "Aqua Safe Water Technologies",
-    "image": "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png",
+    "image": logoUrl,
     "@id": "https://aquasafero.com",
     "url": "https://aquasafero.com",
     "telephone": "+919985850777",
@@ -54,7 +55,7 @@ export function SchemaOrg() {
     "name": "Aqua Safe Water Technologies",
     "alternateName": "AquaSafe Hub",
     "url": "https://aquasafero.com",
-    "logo": "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png",
+    "logo": logoUrl,
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+919985850777",

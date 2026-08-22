@@ -179,8 +179,6 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
     setMounted(true);
   }, []);
 
-  // During SSR and initial hydration, render a static div with the initial styles
-  // to avoid hydration mismatches with motion components and hooks.
   if (!mounted) {
     return (
       <div 
