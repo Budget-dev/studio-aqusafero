@@ -31,8 +31,8 @@ const footerLinks: FooterSection[] = [
   {
     label: 'Solutions',
     links: [
-      { title: 'Domestic Hub', href: '/products?category=Domestic+Products' },
-      { title: 'Industrial Hub', href: '/products?category=Industrial+Products' },
+      { title: 'Reverse Osmosis', href: '/services/reverse-osmosis' },
+      { title: 'Water Softeners', href: '/services/water-softeners' },
       { title: 'Wastewater STP', href: '/compact-sewage-treatment-plant' },
       { title: 'Effluent ETP', href: '/compact-effluent-treatment-plant' },
     ],
@@ -40,10 +40,10 @@ const footerLinks: FooterSection[] = [
   {
     label: 'Expertise',
     links: [
-      { title: 'Engineering Hub', href: '/about' },
-      { title: 'Technical Hub', href: '/trainings' },
-      { title: 'Installation', href: '/services/installation' },
-      { title: 'Maintenance', href: '/services/amc-maintenance' },
+      { title: 'Filtration Systems', href: '/services/water-filtration-systems' },
+      { title: 'Water Testing', href: '/services/water-testing' },
+      { title: 'Well Water Care', href: '/services/well-water-treatment' },
+      { title: 'UV Treatment', href: '/services/uv-water-treatment' },
     ],
   },
   {
@@ -51,6 +51,7 @@ const footerLinks: FooterSection[] = [
     links: [
       { title: 'Contact Us', href: '/contact' },
       { title: 'Resources', href: '/resources' },
+      { title: 'Maintenance', href: '/services/water-treatment-maintenance' },
       { title: 'FAQ Hub', href: '/faqs' },
     ],
   },
@@ -64,21 +65,17 @@ export default function Footer() {
     setMounted(true);
   }, []);
 
-  // Hide footer on auth pages
   if (pathname?.includes('/login') || pathname?.includes('/signup')) return null;
 
   return (
     <footer className="relative w-full max-w-screen-2xl mx-auto flex flex-col items-center justify-center rounded-t-[2.5rem] md:rounded-t-[3.5rem] border-t border-white/5 bg-slate-900 px-6 py-8 md:py-10 overflow-hidden">
-      {/* Subtle Top Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 h-px w-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent blur-sm" />
       
-      {/* Radial Gradient Decoration */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-10" 
            style={{ background: 'radial-gradient(circle at 50% 0%, hsl(var(--primary)) 0%, transparent 60%)' }} 
       />
 
       <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-8 items-start">
-        {/* Brand Column */}
         <AnimatedContainer className="xl:col-span-2 space-y-4">
           <Link href="/" className="flex items-center group">
             <div className="h-16 md:h-20 flex items-center shrink-0">
@@ -106,7 +103,6 @@ export default function Footer() {
           </div>
         </AnimatedContainer>
 
-        {/* Links Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 xl:col-span-3 gap-6 md:gap-8">
           {footerLinks.map((section, index) => (
             <AnimatedContainer key={section.label} delay={0.1 + index * 0.1} className="space-y-3">
@@ -130,7 +126,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
       <div className="relative z-10 w-full mt-10 pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-slate-500 text-[8px] font-black uppercase tracking-[0.25em]">
           © {new Date().getFullYear()} AQUASAFE WATER TECHNOLOGIES. ALL RIGHTS RESERVED.

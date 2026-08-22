@@ -27,7 +27,15 @@ import {
   Factory,
   Beaker,
   Building2,
-  ChevronDown
+  ChevronDown,
+  Droplets,
+  Waves,
+  ShieldCheck,
+  Zap,
+  Activity,
+  Microscope,
+  Settings,
+  Filter
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -80,9 +88,17 @@ export default function Navbar() {
       href: "/services",
       icon: Wrench,
       children: [
-        { name: "Installation", href: "/services/installation", description: "Precision setup by certified engineering teams." },
-        { name: "AMC Maintenance", href: "/services/amc-maintenance", description: "Predictive care and scheduled plant auditing." },
-        { name: "Repair", href: "/services/repair", description: "Rapid diagnostic and on-site restoration." },
+        { name: "Water Filtration Systems", href: "/services/water-filtration-systems", description: "Advanced sediment and chemical removal hub.", icon: Filter },
+        { name: "Water Softeners", href: "/services/water-softeners", description: "Scale prevention and hard water engineering.", icon: Waves },
+        { name: "Reverse Osmosis", href: "/services/reverse-osmosis", description: "Molecular level high-purity water plants.", icon: Droplets },
+        { name: "UV Water Treatment", href: "/services/uv-water-treatment", description: "Microbiological sterilization & disinfection.", icon: Zap },
+        { name: "Commercial Water Treatment", href: "/services/commercial-water-treatment", description: "Scalable solutions for professional venues.", icon: Building2 },
+        { name: "Water Testing", href: "/services/water-testing", description: "Comprehensive laboratory water analysis.", icon: Microscope },
+        { name: "Water Treatment Maintenance", href: "/services/water-treatment-maintenance", description: "Scheduled technical auditing and care.", icon: Settings },
+        { name: "Well Water Treatment", href: "/services/well-water-treatment", description: "Specialized groundwater purification units.", icon: Factory },
+        { name: "Installation", href: "/services/installation", description: "Precision setup by certified engineering teams.", icon: ShieldCheck },
+        { name: "AMC Maintenance", href: "/services/amc-maintenance", description: "Predictive care and scheduled plant auditing.", icon: Activity },
+        { name: "Repair", href: "/services/repair", description: "Rapid diagnostic and on-site restoration.", icon: Wrench },
       ],
     },
     { name: "Academy", href: "/trainings", icon: GraduationCap },
@@ -104,7 +120,6 @@ export default function Navbar() {
     setIsOpen(false)
   }
 
-  // Handle Escape key to close
   useEffect(() => {
     if (!isOpen) return;
     const handleEscape = (e: KeyboardEvent) => {
@@ -114,7 +129,6 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleEscape);
   }, [isOpen]);
 
-  // Lock body scroll when sidebar is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden"
@@ -136,7 +150,6 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 lg:sticky lg:top-0 z-[100] w-full border-b bg-white/95 backdrop-blur-md">
-        {/* Top Contact Bar */}
         <div className="hidden lg:block border-b border-slate-100 bg-slate-50/50">
           <div className="container mx-auto px-4 max-w-screen-2xl h-12 flex items-center justify-between text-[9px] font-black text-slate-900 uppercase tracking-wider">
             <div className="flex items-center gap-2">
@@ -171,7 +184,6 @@ export default function Navbar() {
         </div>
 
         <div className="container mx-auto px-4 max-w-screen-2xl h-20 lg:h-24 flex items-center justify-between relative z-[110]">
-          {/* Logo Section */}
           <div className="flex items-center h-full shrink-0">
             <Link href="/" className="flex items-center group">
               <div className="h-14 md:h-16 flex items-center transition-transform group-hover:scale-105 shrink-0">
@@ -184,7 +196,6 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Navigation - Sleek & Spaced */}
           <nav className="hidden xl:flex items-center gap-2">
             <NavigationMenu>
               <NavigationMenuList className="gap-6">
@@ -196,24 +207,31 @@ export default function Navbar() {
                           {item.name}
                         </NavigationMenuTrigger>
                         <NavigationMenuContent>
-                          <ul className="grid w-[400px] gap-3 p-4 md:w-[600px] md:grid-cols-2 rounded-xl">
-                            {item.children.map((child) => (
-                              <li key={child.name}>
-                                <NavigationMenuLink asChild>
-                                  <Link
-                                    href={child.href}
-                                    className="block select-none space-y-1 rounded-lg p-4 leading-none no-underline outline-none transition-all hover:bg-slate-50 hover:text-primary"
-                                  >
-                                    <div className="flex items-center gap-2 mb-1">
-                                      <div className="text-xs font-black uppercase tracking-tight text-slate-900 leading-none">{child.name}</div>
-                                    </div>
-                                    <p className="line-clamp-2 text-[10px] font-bold leading-snug text-slate-400">
-                                      {child.description}
-                                    </p>
-                                  </Link>
-                                </NavigationMenuLink>
-                              </li>
-                            ))}
+                          <ul className={cn(
+                            "grid gap-3 p-4 rounded-xl",
+                            item.name === "Services" ? "w-[600px] grid-cols-2" : "w-[400px] md:w-[600px] md:grid-cols-2"
+                          )}>
+                            {item.children.map((child) => {
+                              const ChildIcon = (child as any).icon;
+                              return (
+                                <li key={child.name}>
+                                  <NavigationMenuLink asChild>
+                                    <Link
+                                      href={child.href}
+                                      className="block select-none space-y-1 rounded-lg p-3 leading-none no-underline outline-none transition-all hover:bg-slate-50 hover:text-primary"
+                                    >
+                                      <div className="flex items-center gap-2 mb-1">
+                                        {ChildIcon && <ChildIcon className="h-3.5 w-3.5 text-primary/60 shrink-0" />}
+                                        <div className="text-xs font-black uppercase tracking-tight text-slate-900 leading-none">{child.name}</div>
+                                      </div>
+                                      <p className="line-clamp-2 text-[10px] font-bold leading-snug text-slate-400">
+                                        {child.description}
+                                      </p>
+                                    </Link>
+                                  </NavigationMenuLink>
+                                </li>
+                              )
+                            })}
                           </ul>
                         </NavigationMenuContent>
                       </>
@@ -270,7 +288,6 @@ export default function Navbar() {
             </div>
           </nav>
 
-          {/* Mobile Actions Right */}
           <div className="xl:hidden flex items-center gap-2 md:gap-3">
             <Button asChild className="h-9 px-2.5 rounded-lg bg-primary text-white font-black uppercase tracking-widest text-[8px] shadow-lg shadow-primary/20 border-none transition-all">
               <Link href="/contact" className="flex items-center">Get a Quote <ArrowRight className="ml-1 h-2.5 w-2.5" /></Link>
@@ -286,7 +303,6 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Sidebar Overlay */}
         {mounted && (
           <>
             <div
@@ -329,9 +345,9 @@ export default function Navbar() {
                         <li key={item.name} className="space-y-1">
                           <button
                             onClick={() => toggleExpanded(item.name)}
-                            className="w-full flex items-center gap-4 px-4 py-4 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-primary transition-all duration-200 group"
+                            className="w-full flex items-center gap-4 px-4 py-4 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-primary transition-all duration-200 font-black uppercase tracking-tight"
                           >
-                            <span className="text-sm font-black uppercase tracking-tight">{item.name}</span>
+                            <span>{item.name}</span>
                             <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform duration-200", isExpanded && "rotate-180")} />
                           </button>
                           {isExpanded && (

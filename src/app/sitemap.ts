@@ -1,4 +1,3 @@
-
 import { MetadataRoute } from 'next';
 
 /**
@@ -17,6 +16,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/installation',
     '/services/amc-maintenance',
     '/services/repair',
+    '/services/water-filtration-systems',
+    '/services/water-softeners',
+    '/services/reverse-osmosis',
+    '/services/uv-water-treatment',
+    '/services/commercial-water-treatment',
+    '/services/water-testing',
+    '/services/water-treatment-maintenance',
+    '/services/well-water-treatment',
     '/trainings',
     '/gallery',
     '/contact',
