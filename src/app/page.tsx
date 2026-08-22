@@ -76,7 +76,7 @@ export default function Home() {
           <div 
             className="block md:hidden w-full relative min-h-[750px] flex flex-col bg-cover bg-no-repeat bg-center"
             style={{ 
-              backgroundImage: `url('https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2025%2C%202026%2C%2006_00_38%20PM.png')` 
+              backgroundImage: `url('https://aquasaferoworks.sirv.com/aqusafe%20mobile%20versio.png')` 
             }}
           >
             {/* Top Stats Overlay */}
