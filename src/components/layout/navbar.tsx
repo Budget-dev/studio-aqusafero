@@ -50,7 +50,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [expandedItems, setExpandedItems] = useState<string[]>([])
   const [mounted, setMounted] = useState(false)
-  const [logoHeight, setLogoHeight] = useState('160%')
   const pathname = usePathname()
   const { cartCount } = useCart()
   const { user } = useUser()
@@ -58,12 +57,6 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true)
-    const updateSize = () => {
-      setLogoHeight(window.innerWidth < 1024 ? '120%' : '160%')
-    }
-    window.addEventListener('resize', updateSize)
-    updateSize()
-    return () => window.removeEventListener('resize', updateSize)
   }, [])
 
   const navigation = [
@@ -185,8 +178,7 @@ export default function Navbar() {
                 <img 
                   src={LOGO_URL} 
                   alt="AquaSafe Water Technologies" 
-                  className="w-auto object-contain"
-                  style={{ height: logoHeight }}
+                  className="w-auto object-contain logo-scaling"
                 />
               </div>
             </Link>
@@ -317,8 +309,7 @@ export default function Navbar() {
                     <img 
                       src={LOGO_URL} 
                       alt="AquaSafe Water Technologies" 
-                      className="w-auto object-contain"
-                      style={{ height: '120%' }}
+                      className="w-auto object-contain logo-scaling"
                     />
                   </div>
                 </Link>

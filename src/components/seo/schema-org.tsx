@@ -1,7 +1,7 @@
 /**
  * @fileOverview Enterprise Structured Data Component
  * Provides LocalBusiness, Organization, and Service schema for Google rich snippets.
- * This is a Server Component to prevent hydration mismatches with script tags.
+ * No 'use client' directive here to ensure server-side rendering for stability.
  */
 
 export function SchemaOrg() {

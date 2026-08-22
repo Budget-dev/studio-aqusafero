@@ -70,8 +70,7 @@ export function AdminSidebar() {
             <img 
               src={LOGO_URL} 
               alt="AquaSafe Hub" 
-              className="w-auto object-contain"
-              style={{ height: '160%' }}
+              className="w-auto object-contain logo-scaling"
             />
           </div>
         </Link>

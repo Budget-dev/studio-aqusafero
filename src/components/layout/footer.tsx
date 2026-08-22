@@ -59,16 +59,9 @@ const footerLinks: FooterSection[] = [
 export default function Footer() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
-  const [logoHeight, setLogoHeight] = useState('160%');
 
   useEffect(() => {
     setMounted(true);
-    const updateSize = () => {
-      setLogoHeight(window.innerWidth < 1024 ? '120%' : '160%');
-    };
-    window.addEventListener('resize', updateSize);
-    updateSize();
-    return () => window.removeEventListener('resize', updateSize);
   }, []);
 
   // Hide footer on auth pages
@@ -92,8 +85,7 @@ export default function Footer() {
               <img 
                 src={LOGO_URL} 
                 alt="AquaSafe Water Technologies" 
-                className="w-auto object-contain"
-                style={{ height: logoHeight }}
+                className="w-auto object-contain logo-scaling"
               />
             </div>
           </Link>
@@ -183,7 +175,7 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
     return (
       <div 
         className={className}
-        style={{ filter: 'blur(10px)', opacity: 0, transform: 'translateY(10px)' }}
+        style={{ opacity: 0 }}
       >
         {children}
       </div>
