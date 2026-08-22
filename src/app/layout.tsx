@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2003_00_29%20PM.png',
-    shortcut: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2003_00_29%20PM.png',
-    apple: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2003_00_29%20PM.png',
+    icon: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2003_00_29%20PM.png?v=1',
+    shortcut: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2003_00_29%20PM.png?v=1',
+    apple: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2003_00_29%20PM.png?v=1',
   },
 };
 
