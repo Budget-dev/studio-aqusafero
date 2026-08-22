@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     url: 'https://aquasafero.com',
     siteName: 'Aqua Safe Water Technologies',
     images: [{
-      url: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_32_19%20PM.png',
+      url: 'https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png',
       width: 1200,
       height: 630,
       alt: 'Aqua Safe Water Technologies Logo',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Aqua Safe Water Technologies | Industrial Water Solutions in Vizag',
     description: 'Expert RO Plant manufacturers and STP/ETP installation services in Andhra Pradesh.',
-    images: ['https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_32_19%20PM.png'],
+    images: ['https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png'],
   },
   robots: {
     index: true,

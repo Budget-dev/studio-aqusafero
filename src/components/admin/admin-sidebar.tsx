@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/collapsible";
 import { useState } from 'react';
 
-const LOGO_URL = "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_32_19%20PM.png";
+const LOGO_URL = "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png";
 
 const navItems = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },

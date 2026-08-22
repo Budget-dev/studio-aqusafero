@@ -10,7 +10,7 @@ export function SchemaOrg() {
     "@context": "https://schema.org",
     "@type": "WaterTreatmentCompany",
     "name": "Aqua Safe Water Technologies",
-    "image": "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_32_19%20PM.png",
+    "image": "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png",
     "@id": "https://aquasafero.com",
     "url": "https://aquasafero.com",
     "telephone": "+919985850777",
@@ -54,7 +54,7 @@ export function SchemaOrg() {
     "name": "Aqua Safe Water Technologies",
     "alternateName": "AquaSafe Hub",
     "url": "https://aquasafero.com",
-    "logo": "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_32_19%20PM.png",
+    "logo": "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20Aug%2022%2C%202026%2C%2002_39_51%20PM.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+919985850777",
