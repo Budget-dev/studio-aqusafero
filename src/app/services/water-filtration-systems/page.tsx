@@ -13,7 +13,6 @@ import {
   Layers,
   ThermometerSun,
   Activity,
-  Calendar,
   HelpCircle,
   Wrench
 } from "lucide-react";
@@ -22,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+const PRODUCT_IMAGE = "https://aquasaferoworks.sirv.com/waterfilterpng-74230d12-2880w.png";
 
 export default function WaterFiltrationPage() {
   return (
@@ -86,12 +86,12 @@ export default function WaterFiltrationPage() {
               </Button>
             </div>
             <div className="relative">
-              <div className="aspect-square rounded-[3rem] overflow-hidden shadow-2xl relative border-8 border-slate-50 bg-slate-100">
+              <div className="aspect-square rounded-[3rem] overflow-hidden relative p-8">
                 <Image 
-                  src="https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2025%2C%202026%2C%2005_45_01%20PM.png"
-                  alt="Industrial Water Filtration Plant"
+                  src={PRODUCT_IMAGE}
+                  alt="Whole Home Water Filtration System"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             </div>
@@ -112,6 +112,11 @@ export default function WaterFiltrationPage() {
               There are many different methods of filtrating iron that we use to purify water on peoples homes, it all depends on the media we use inside the tank, and by manipulating the mechanics of the head to get our results. The system installation is very simple and similar to the installation of a water softener, what we use all depends on the type of issues that you are having with your water, and what all you want solved. Schedule your consultation to learn more about our variety of whole home water filtration systems.
             </p>
           </div>
+          <div className="text-center mt-12">
+            <Button asChild className="h-14 px-12 rounded-xl bg-slate-900 text-white font-black uppercase tracking-widest text-xs shadow-xl shadow-slate-900/10">
+              <Link href="/contact">Book Service</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -120,7 +125,7 @@ export default function WaterFiltrationPage() {
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="relative order-2 lg:order-1">
-              <div className="aspect-[4/3] rounded-[3rem] overflow-hidden shadow-2xl relative border-8 border-slate-50">
+              <div className="aspect-[4/3] rounded-[3rem] overflow-hidden shadow-2xl relative border-8 border-slate-50 bg-slate-100">
                 <Image 
                   src="https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2028%2C%202026%2C%2009_39_14%20AM.png"
                   alt="Technical Filtration Hub"
