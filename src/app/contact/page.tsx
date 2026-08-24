@@ -1,4 +1,5 @@
 import { About3 } from "@/components/ui/about-3";
+import AboutSection3 from "@/components/sections/about-section-3";
 
 export default function ContactPage() {
   return (
@@ -28,6 +29,9 @@ export default function ContactPage() {
         achievementsTitle="Operational Scale"
         achievementsDescription="Our presence in the Visakhapatnam industrial belt is built on two decades of consistent technical delivery."
       />
+
+      {/* Animated Technical Reach Section */}
+      <AboutSection3 />
       
       {/* Map Section */}
       <section className="h-[400px] w-full grayscale hover:grayscale-0 transition-all duration-500 border-t">
