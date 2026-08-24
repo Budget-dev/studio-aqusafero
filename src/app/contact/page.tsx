@@ -1,55 +1,32 @@
-import { Contact2 } from "@/components/ui/contact-2";
-import { CardsParallax, type iCardItem } from "@/components/ui/cards-parallax";
-
-const CONTACT_REASONS: iCardItem[] = [
-  {
-    title: "Support",
-    description: "24/7 technical assistance and rapid diagnostics for your RO plants.",
-    tag: "Service",
-    src: "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2015%2C%202026%2C%2003_08_12%20PM.png",
-    link: "#",
-    color: "#0f172a", // Slate 900
-    textColor: "#38bdf8", // Sky 400
-  },
-  {
-    title: "Sales",
-    description: "Expert consultation and tailored quotations for industrial water solutions.",
-    tag: "Consultation",
-    src: "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2015%2C%202026%2C%2003_14_45%20PM.png",
-    link: "#",
-    color: "#1e293b", // Slate 800
-    textColor: "#ffffff",
-  },
-  {
-    title: "Audits",
-    description: "Professional water quality audits and plant performance certifications.",
-    tag: "Audit",
-    src: "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2015%2C%202026%2C%2003_17_43%20PM.png",
-    link: "#",
-    color: "#334155", // Slate 700
-    textColor: "#7dd3fc", // Sky 300
-  }
-];
+import { About3 } from "@/components/ui/about-3";
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Intro Parallax Section */}
-      <section className="bg-slate-50">
-        <div className="container mx-auto px-4 pt-20 text-center">
-          <h2 className="text-sm font-black uppercase tracking-[0.3em] text-primary mb-4">Next-Gen Intelligence</h2>
-          <p className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight">Advanced Technical Support Hub</p>
+      {/* Hero Header for Context */}
+      <section className="bg-slate-900 py-16 md:py-24 relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg" 
+            alt="Technical Contact" 
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-900/50 to-slate-900" />
         </div>
-        <CardsParallax items={CONTACT_REASONS} />
+        <div className="container mx-auto px-4 max-w-7xl relative z-10 text-center space-y-6">
+          <div className="inline-flex px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 backdrop-blur-md">
+            <span className="text-[10px] font-black uppercase tracking-widest text-primary">Inquiry Hub</span>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-black font-headline text-white uppercase tracking-tight">Engineering Support</h1>
+        </div>
       </section>
 
-      {/* Main Contact Form Section */}
-      <Contact2 
-        title="Send an Inquiry"
-        description="Whether you need a full plant installation or small-scale maintenance, our team of engineers is available for technical assessments and collaboration."
-        phone="+91 99858 50777"
-        emails={["info@aquasafero.com", "aquasafe.ap@gmail.com"]}
-        web={{ label: "aquasafero.com", url: "https://aquasafero.com" }}
+      {/* Main Interactive Layout Component */}
+      <About3 
+        title="Connect With Our Hub"
+        description="Whether you need a full plant installation or small-scale maintenance, our team of senior engineers is available for technical assessments and strategic collaboration."
+        achievementsTitle="Operational Scale"
+        achievementsDescription="Our presence in the Visakhapatnam industrial belt is built on two decades of consistent technical delivery."
       />
       
       {/* Map Section */}
@@ -63,6 +40,27 @@ export default function ContactPage() {
           loading="lazy" 
           referrerPolicy="no-referrer-when-downgrade"
         />
+      </section>
+
+      {/* Contact Hub CTA */}
+      <section className="py-20 bg-slate-50">
+        <div className="container mx-auto px-4 max-w-4xl text-center space-y-8">
+           <h3 className="text-2xl md:text-4xl font-black font-headline uppercase tracking-tight text-slate-900">Immediate Technical Assistance</h3>
+           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-6 rounded-2xl bg-white shadow-sm border border-slate-100">
+                <p className="text-[10px] font-black uppercase text-slate-400 mb-2">Direct Phone</p>
+                <p className="text-sm font-black text-slate-900">+91 99858 50777</p>
+              </div>
+              <div className="p-6 rounded-2xl bg-white shadow-sm border border-slate-100">
+                <p className="text-[10px] font-black uppercase text-slate-400 mb-2">Email Support</p>
+                <p className="text-sm font-black text-slate-900">info@aquasafero.com</p>
+              </div>
+              <div className="p-6 rounded-2xl bg-white shadow-sm border border-slate-100">
+                <p className="text-[10px] font-black uppercase text-slate-400 mb-2">Technical Hub</p>
+                <p className="text-sm font-black text-slate-900">Gajuwaka, Vizag</p>
+              </div>
+           </div>
+        </div>
       </section>
     </div>
   );
