@@ -1,4 +1,3 @@
-
 "use client"
 
 import Image from "next/image";
@@ -20,21 +19,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function STPDetailPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-slate-900 text-white overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-30 z-0"
-        >
-          <source src="https://aquasaferoworks.sirv.com/Water_flowing_through_industrial%E2%80%A6_202605190922.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/10 -skew-x-12 translate-x-1/2 pointer-events-none z-10" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="STP Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
         
         <div className="container mx-auto px-4 relative z-20">
           <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -131,9 +132,6 @@ export default function STPDetailPage() {
                 <p>
                   Why choose our sewage treatment solutions in Visakhapatnam? In a rapidly growing city like Vizag, water scarcity and waste management are critical challenges. Our compact STP units are engineered for high-density areas like Gajuwaka, Madhurawada, and Rishikonda, where space is a premium. We utilize <strong>MBBR (Moving Bed Biofilm Reactor)</strong> and <strong>SBR (Sequential Batch Reactor)</strong> technologies to ensure maximum biological efficiency and consistent output quality.
                 </p>
-                <p>
-                  Our installation services in Vizag include a detailed site assessment, hydraulic design, and post-installation operator training. We don't just sell equipment; we provide long-term environmental sustainability. With our systems, residential complexes and commercial establishments can reclaim up to 100% of their greywater for secondary purposes such as landscape irrigation, toilet flushing, and cooling tower make-up.
-                </p>
               </div>
               <div className="space-y-6">
                 <p>
@@ -142,34 +140,7 @@ export default function STPDetailPage() {
                 <p>
                   Searching for <em>"STP plant installation near me"</em> in Vizag? Aqua Safe is your local partner. We provide rapid deployment and localized AMC (Annual Maintenance Contract) support to ensure your waste treatment system remains operational 24/7. Our service network covers the entire Visakhapatnam district, ensuring that technical support is always just a phone call away.
                 </p>
-                <p>
-                  For industrial units in Visakhapatnam, our sewage treatment plants are designed to handle variable organic loads, ensuring that your facility remains compliant with state pollution board norms. We offer turnkey solutions from conceptual design to lab-certified final discharge testing, making us the most trusted STP company in Andhra Pradesh.
-                </p>
               </div>
-            </div>
-            
-            <div className="mt-16 pt-16 border-t border-slate-200">
-              <h3 className="text-2xl font-black font-headline uppercase tracking-tight text-slate-900 mb-8 text-center">Frequently Asked Questions About STP in Vizag</h3>
-              <Accordion type="single" collapsible className="w-full space-y-4">
-                <AccordionItem value="seo-1" className="border rounded-2xl px-6 bg-white">
-                  <AccordionTrigger className="text-left font-black font-headline uppercase tracking-tight py-6 hover:no-underline">What is the cost of an STP plant in Visakhapatnam?</AccordionTrigger>
-                  <AccordionContent className="text-slate-500 font-bold pb-6">
-                    The cost depends on the capacity (KLD) and the technology used (MBBR, SBR, or MBR). For a standard residential high-rise in Vizag, we offer competitive turnkey pricing that includes design, equipment, and installation. Contact us for a detailed site-specific quote.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="seo-2" className="border rounded-2xl px-6 bg-white">
-                  <AccordionTrigger className="text-left font-black font-headline uppercase tracking-tight py-6 hover:no-underline">Do you provide STP maintenance services in Gajuwaka?</AccordionTrigger>
-                  <AccordionContent className="text-slate-500 font-bold pb-6">
-                    Yes, we provide specialized STP maintenance and AMC services across Gajuwaka and the Vizag industrial belt. Our team handles pump repairs, membrane cleaning, and biological culture management to keep your plant in peak condition.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="seo-3" className="border rounded-2xl px-6 bg-white">
-                  <AccordionTrigger className="text-left font-black font-headline uppercase tracking-tight py-6 hover:no-underline">Which STP technology is best for apartments in Vizag?</AccordionTrigger>
-                  <AccordionContent className="text-slate-500 font-bold pb-6">
-                    For residential apartments in Vizag, MBBR technology is often preferred due to its compact footprint and ease of operation. However, for higher discharge standards, MBR (Membrane Bioreactor) systems are recommended for 100% reusable output.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
             </div>
           </div>
         </div>

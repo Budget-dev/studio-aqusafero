@@ -17,25 +17,37 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function WaterSoftenersPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-primary text-white overflow-hidden border-b-4 border-slate-900">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10 z-0" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden border-b-4 border-slate-900">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="Water Softener Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <Badge className="bg-white/20 hover:bg-white/30 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px] backdrop-blur-md">
+            <Badge className="bg-primary hover:bg-primary/90 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
               Hardness Elimination Experts
             </Badge>
             <h1 className="text-5xl md:text-8xl font-black font-headline tracking-tight leading-[1.05] uppercase">
-              Water Softener <br /><span className="text-slate-900">Specialists</span> Vizag
+              Water Softener <br /><span className="text-primary">Specialists</span> Vizag
             </h1>
             <p className="text-xl md:text-2xl text-white font-bold leading-relaxed max-w-2xl opacity-90">
               Protect your plumbing, appliances, and skin from the damaging effects of hard water with our high-capacity Ion-Exchange softening systems.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="h-16 px-10 rounded-2xl bg-slate-900 text-white font-black uppercase tracking-widest text-sm shadow-2xl border-none">
+              <Button asChild size="lg" className="h-16 px-10 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-sm shadow-2xl border-none">
                 <Link href="/contact">Enquire for Site Test</Link>
               </Button>
             </div>

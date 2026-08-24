@@ -17,12 +17,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function CommercialWaterTreatmentPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-slate-900 text-white overflow-hidden border-b-4 border-primary">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10 z-0 grayscale" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden border-b-4 border-primary">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="Commercial Water Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <Badge className="bg-primary hover:bg-primary/90 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
@@ -99,7 +111,7 @@ export default function CommercialWaterTreatmentPage() {
                   Why corporate clients trust Aqua Safe? We provide 24/7 technical support and rapid on-site service through our Gajuwaka hub. Our systems feature advanced instrumentation for real-time tracking of TDS and flow rates, ensuring that your facility remains compliant with health and safety regulations at all times.
                 </p>
                 <p>
-                  Whether you are planning a new project in the Madhurawada IT SEZ or upgrading an existing facility in the Vizag Main Road area, our senior engineers are ready to provide a custom water treatment blueprint.
+                  Whether you are planning a new project in the Madhurawada IT SEZ or upgrading an existing facility in the Vizag main road area, our senior engineers are ready to provide a custom water treatment blueprint.
                 </p>
               </div>
             </div>

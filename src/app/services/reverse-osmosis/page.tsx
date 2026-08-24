@@ -17,13 +17,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function ReverseOsmosisPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-20 z-0 grayscale" />
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/10 -skew-x-12 translate-x-1/2 pointer-events-none z-10" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="Reverse Osmosis Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
         
         <div className="container mx-auto px-4 relative z-20">
           <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">

@@ -1,4 +1,3 @@
-
 "use client"
 
 import Image from "next/image";
@@ -8,23 +7,35 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function AmcPage() {
   const plcImage = PlaceHolderImages.find(img => img.id === "plc-monitoring")?.imageUrl || "https://aquasaferoworks.sirv.com/ChatGPT%20Image%20May%2028%2C%202026%2C%2003_45_45%20PM.png";
 
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/10 -skew-x-12 translate-x-1/4 pointer-events-none" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="AMC Maintenance Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl space-y-8">
-            <Badge className="bg-primary hover:bg-primary text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
+            <Badge className="bg-primary hover:bg-primary/90 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
               Predictive Care
             </Badge>
             <h1 className="text-5xl md:text-7xl font-black font-headline tracking-tight leading-[1.05]">
               AMC & <span className="text-primary">Maintenance</span> Auditing
             </h1>
-            <p className="text-xl text-slate-400 font-bold leading-relaxed max-w-xl">
+            <p className="text-xl text-slate-400 font-bold leading-relaxed max-xl">
               Predictive care and scheduled plant auditing. Our Annual Maintenance Contracts ensure 99.9% uptime for industrial and commercial water systems.
             </p>
             <div className="flex gap-4">

@@ -1,4 +1,3 @@
-
 "use client"
 
 import Image from "next/image";
@@ -22,28 +21,37 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function WTPDetailPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-primary text-white overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" 
-             style={{ background: 'radial-gradient(circle at 50% 50%, white 0%, transparent 70%)' }} 
-        />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden border-b-4 border-primary">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="Drinking Water Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <Badge className="bg-white/20 hover:bg-white/30 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px] backdrop-blur-md">
+            <Badge className="bg-primary hover:bg-primary/90 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
               Purity at Molecular Level
             </Badge>
             <h1 className="text-5xl md:text-8xl font-black font-headline tracking-tight leading-[1.05] uppercase">
-              Industrial RO <br /><span className="text-slate-900">Plant Vizag</span>
+              Industrial RO <br /><span className="text-primary">Plant Vizag</span>
             </h1>
             <p className="text-xl md:text-2xl text-white font-bold leading-relaxed max-w-2xl opacity-90">
               High-performance Reverse Osmosis and purification plants delivering WHO-standard drinking water for large-scale operations in Visakhapatnam.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="h-16 px-10 rounded-2xl bg-slate-900 text-white font-black uppercase tracking-widest text-sm shadow-2xl border-none">
+              <Button asChild size="lg" className="h-16 px-10 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-sm shadow-2xl border-none">
                 <Link href="/contact">Request Purity Analysis</Link>
               </Button>
             </div>
@@ -113,9 +121,6 @@ export default function WTPDetailPage() {
                 <p>
                   Visakhapatnam's water quality varies significantly from the urban center of Gajuwaka to the surrounding industrial areas. Our technical expertise lies in analyzing local groundwater and municipal water chemistry to design the most efficient membrane-based purification systems. We use only high-performance membranes from global brands like Dow Filmtec, Hydranautics, and GE, ensuring maximum salt rejection and system longevity.
                 </p>
-                <p>
-                  Our <strong>Drinking Water treatment plants</strong> are designed to meet <strong>BIS (IS 10500)</strong> and <strong>WHO standards</strong>. This makes them ideal for pharmaceutical production, food and beverage processing, hospital surgical units, and large corporate campus drinking water hubs. We incorporate multi-stage pre-filtration including sand, carbon, and softener systems to protect the core RO membranes from fouling.
-                </p>
               </div>
               <div className="space-y-6">
                 <p>
@@ -123,9 +128,6 @@ export default function WTPDetailPage() {
                 </p>
                 <p>
                   Beyond standard RO systems, we offer customized solutions for <strong>DM (Demineralized) plants</strong>, <strong>Ultrafiltration (UF)</strong>, and <strong>Alkaline water systems</strong>. For industries looking to optimize their water costs, our plants feature advanced reject water recovery modules, allowing for sustainable operations in water-stressed industrial zones.
-                </p>
-                <p>
-                  Join our network of satisfied clients in Andhra Pradesh. From the HPCL refinery belt to the IT parks of Madhurawada, Aqua Safe is the trusted name for high-purity water. Contact our Vizag office today for a free water quality analysis and a detailed technical proposal for your upcoming water treatment project.
                 </p>
               </div>
             </div>
@@ -165,31 +167,13 @@ export default function WTPDetailPage() {
         </div>
       </section>
 
-      {/* FAQ & CTA */}
+      {/* Final CTA */}
       <section className="py-24 bg-slate-900 text-white">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-4xl font-black font-headline text-center mb-16 uppercase tracking-tight">Technical Specs FAQ</h2>
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            <AccordionItem value="item-1" className="border border-white/10 rounded-2xl px-6 bg-white/5">
-              <AccordionTrigger className="text-left font-black font-headline uppercase tracking-tight py-6 hover:no-underline text-white">What is the maintenance cycle?</AccordionTrigger>
-              <AccordionContent className="text-slate-400 font-bold pb-6">
-                Standard maintenance (filter changes) occurs every 3-6 months. We provide automated reminders and predictive AMC auditing for industrial units in Vizag.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-2" className="border border-white/10 rounded-2xl px-6 bg-white/5">
-              <AccordionTrigger className="text-left font-black font-headline uppercase tracking-tight py-6 hover:no-underline text-white">Can the system handle high TDS source water?</AccordionTrigger>
-              <AccordionContent className="text-slate-400 font-bold pb-6">
-                Yes, our industrial-grade membranes can process source water with TDS up to 3000ppm and still deliver WHO-standard output for Visakhapatnam requirements.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-
-          <div className="mt-20 flex flex-col items-center gap-8">
-            <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Need a full laboratory water test in Vizag?</p>
-            <Button asChild size="lg" className="h-16 px-12 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-sm shadow-2xl shadow-primary/20 border-none transition-all">
-              <Link href="/contact">Connect with our Lab Hub</Link>
-            </Button>
-          </div>
+        <div className="container mx-auto px-4 max-w-4xl text-center space-y-8">
+          <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Need a full laboratory water test in Vizag?</p>
+          <Button asChild size="lg" className="h-16 px-12 rounded-2xl bg-primary text-white font-black uppercase tracking-widest text-sm shadow-2xl shadow-primary/20 border-none transition-all">
+            <Link href="/contact">Connect with our Lab Hub</Link>
+          </Button>
         </div>
       </section>
     </div>

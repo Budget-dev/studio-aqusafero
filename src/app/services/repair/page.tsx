@@ -1,4 +1,3 @@
-
 "use client"
 
 import Image from "next/image";
@@ -7,15 +6,27 @@ import { AlertCircle, Wrench, Smartphone, Settings, ArrowRight, Gauge, Droplets,
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function RepairPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/10 -skew-x-12 translate-x-1/4 pointer-events-none" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="Repair Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl space-y-8">
-            <Badge className="bg-primary hover:bg-primary text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
+            <Badge className="bg-primary hover:bg-primary/90 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
               Technical Restoration
             </Badge>
             <h1 className="text-5xl md:text-7xl font-black font-headline tracking-tight leading-[1.05]">
@@ -47,19 +58,23 @@ export default function RepairPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {[
-                  { title: "Pump Restoration", desc: "Repair and rewinding of high-pressure multi-stage pumps.", icon: Settings },
-                  { title: "Membrane CIP", desc: "Advanced chemical-in-place cleaning to restore flux.", icon: Droplets },
-                  { title: "Control Faults", desc: "PLC reprogramming and sensor calibration services.", icon: Gauge },
-                  { title: "Leakage Repair", desc: "Industrial-grade plumbing and vessel seal restoration.", icon: Wrench }
-                ].map((item, i) => (
-                  <div key={i} className="space-y-4 group">
-                    <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
-                      <item.icon className="w-6 h-6" />
+                  { title: "Pump Restoration", desc: "Repair and rewinding of high-pressure multi-stage pumps." },
+                  { title: "Membrane CIP", desc: "Advanced chemical-in-place cleaning to restore flux." },
+                  { title: "Control Faults", desc: "PLC reprogramming and sensor calibration services." },
+                  { title: "Leakage Repair", desc: "Industrial-grade plumbing and vessel seal restoration." }
+                ].map((item, i) => {
+                  const icons = [Settings, Droplets, Gauge, Wrench];
+                  const Icon = icons[i];
+                  return (
+                    <div key={i} className="space-y-4 group">
+                      <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <h4 className="font-black font-headline text-lg uppercase tracking-tight text-slate-900">{item.title}</h4>
+                      <p className="text-sm font-bold text-slate-500 leading-relaxed">{item.desc}</p>
                     </div>
-                    <h4 className="font-black font-headline text-lg uppercase tracking-tight text-slate-900">{item.title}</h4>
-                    <p className="text-sm font-bold text-slate-500 leading-relaxed">{item.desc}</p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

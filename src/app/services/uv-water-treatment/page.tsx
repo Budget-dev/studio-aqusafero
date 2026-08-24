@@ -16,12 +16,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
+const BANNER_IMAGE = "https://aquasaferoworks.sirv.com/GettyImages-168583229-2880w.jpg";
+
 export default function UvWaterTreatmentPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-slate-900 text-white overflow-hidden border-b-4 border-amber-500">
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent z-0" />
+      <section className="relative py-24 lg:py-36 bg-slate-900 text-white overflow-hidden border-b-4 border-amber-500">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src={BANNER_IMAGE}
+            alt="UV Treatment Background"
+            fill
+            className="object-cover opacity-60"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+        </div>
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <Badge className="bg-amber-500 hover:bg-amber-600 text-white border-none px-4 py-1 uppercase tracking-widest font-black text-[10px]">
